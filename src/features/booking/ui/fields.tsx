@@ -96,6 +96,38 @@ export function TextField({
   );
 }
 
+/** A native dropdown, which phones show as their own picker. */
+export function SelectField({
+  options,
+  placeholder = "Select…",
+  ...props
+}: BaseProps & { options: readonly Option[]; placeholder?: string }) {
+  const id = useId();
+  return (
+    <FieldShell id={id} {...props}>
+      <select
+        id={id}
+        name={props.name}
+        value={props.value}
+        required={!props.optional}
+        aria-invalid={Boolean(props.error)}
+        aria-describedby={describedBy(id, props.error, props.hint)}
+        onChange={(e) => props.onChange(e.target.value)}
+        className={cn(control, "min-h-[42px] appearance-auto")}
+      >
+        <option value="" disabled>
+          {placeholder}
+        </option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </FieldShell>
+  );
+}
+
 /** A row of square, tappable choices backed by real radio inputs. */
 export function ChoiceField({ options, ...props }: Omit<BaseProps, "hint" | "optional"> & { options: readonly Option[] }) {
   const id = useId();

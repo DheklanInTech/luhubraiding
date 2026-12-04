@@ -49,8 +49,18 @@ export function SiteFooter() {
           <address className="text-sm not-italic md:col-span-4">
             <h3 className="mb-4 font-medium">Visit &amp; contact</h3>
             <ul className="space-y-3 font-light">
-              <li>Phone / WhatsApp: {site.contact.phone}</li>
-              <li>Email: {site.contact.email}</li>
+              <li>
+                Call or text:{" "}
+                <a href={`tel:${site.contact.phone}`} className="hover:underline">
+                  {site.contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                Email:{" "}
+                <a href={`mailto:${site.contact.email}`} className="hover:underline">
+                  {site.contact.email}
+                </a>
+              </li>
               <li>{site.contact.address}</li>
               <li>{site.contact.hours}</li>
             </ul>

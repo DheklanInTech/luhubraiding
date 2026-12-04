@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import type { Booking } from "./booking";
 import {
   appointmentLocations,
+  appointmentTimes,
   braidLengths,
   braidSizes,
   extensionChoices,
@@ -15,7 +16,7 @@ interface Line {
 
 function formatDate(isoDate: string): string {
   const [y, m, d] = isoDate.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("en-US", {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -33,7 +34,7 @@ export function describeBooking(booking: Booking): Line[] {
     { label: "Size", value: labelOf(braidSizes, booking.size) },
     { label: "Length", value: labelOf(braidLengths, booking.length) },
     { label: "Date", value: formatDate(booking.date) },
-    { label: "Time", value: booking.time },
+    { label: "Time", value: labelOf(appointmentTimes, booking.time) },
     { label: "Where", value: labelOf(appointmentLocations, booking.location) },
   ];
   if (booking.location === "home") lines.push({ label: "Address", value: booking.address });
@@ -42,20 +43,10 @@ export function describeBooking(booking: Booking): Line[] {
   return lines;
 }
 
-/** Multi-line WhatsApp text (WhatsApp renders *asterisks* as bold). */
+/** Plain multi-line text for an SMS. */
 export function bookingMessage(booking: Booking): string {
   const body = describeBooking(booking)
-    .map((l) => `*${l.label}:* ${l.value}`)
+    .map((l) => `${l.label}: ${l.value}`)
     .join("\n");
   return `New booking request — ${site.name}\n\n${body}`;
-}
-
-/**
- * One-line summary for WhatsApp template parameters, which may not contain
- * newlines, tabs or more than four consecutive spaces.
- */
-export function bookingSummaryLine(booking: Booking): string {
-  return describeBooking(booking)
-    .map((l) => `${l.label}: ${l.value.replace(/\s+/g, " ")}`)
-    .join(" | ");
 }

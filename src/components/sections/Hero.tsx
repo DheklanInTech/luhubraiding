@@ -33,15 +33,20 @@ export function Hero() {
         className="absolute top-[22%] right-6 left-6 z-10 md:top-[30%] md:right-16 md:left-auto md:max-w-sm"
       >
         <div className="flex flex-col items-start gap-6 md:items-end md:text-right">
-          <p className="text-3xl leading-snug font-medium text-linen-50">
-            {site.tagline}.
-          </p>
+          <div>
+            <p className="text-3xl leading-snug font-medium text-linen-50">{site.tagline}.</p>
+            <p className="mt-2 text-sm font-light tracking-wide text-linen-50/90">
+              Hair braiding in {site.location.city}, {site.location.regionName}
+            </p>
+          </div>
           <BookingButton variant="light" />
         </div>
       </Reveal>
 
       <h1 className="absolute inset-x-0 bottom-0 z-0 translate-y-[6%] select-none">
-        <span className="sr-only">{site.name}</span>
+        <span className="sr-only">
+          {site.name}: hair braiding in {site.location.city}, {site.location.regionName}
+        </span>
         <Reveal from="mask" className="pl-[2vw]">
           <span
             aria-hidden="true"

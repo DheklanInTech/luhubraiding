@@ -8,7 +8,7 @@ import { Signature } from "@/components/sections/Signature";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { Statement } from "@/components/sections/Statement";
-import WhatsAppChat from "@/components/ui/Whatsapp";
+import { TextUsChat } from "@/components/ui/TextUsChat";
 import { BookingProvider } from "@/features/booking/ui/BookingProvider";
 
 export default function Home() {
@@ -18,15 +18,15 @@ export default function Home() {
       <main>
         <Hero />
         <Philosophy />
+        <Prices />
         <Craft />
         <Signature />
         <Approach />
         <Statement />
-        <Prices />
         <ClosingBanner />
       </main>
       <SiteFooter />
-      <WhatsAppChat />
+      <TextUsChat />
     </BookingProvider>
   );
 }

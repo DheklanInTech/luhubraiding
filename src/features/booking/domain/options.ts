@@ -29,6 +29,20 @@ export const extensionChoices = [
   { value: "provide", label: "Please provide extensions" },
 ] as const satisfies readonly Option[];
 
+/** First and last appointment start times (24h clock), offered every hour. */
+const FIRST_START_HOUR = 9;
+const LAST_START_HOUR = 16;
+
+function hourLabel(hour: number): string {
+  const suffix = hour < 12 ? "AM" : "PM";
+  return `${hour % 12 || 12}:00 ${suffix}`;
+}
+
+export const appointmentTimes = Array.from({ length: LAST_START_HOUR - FIRST_START_HOUR + 1 }, (_, i) => {
+  const hour = FIRST_START_HOUR + i;
+  return { value: `${String(hour).padStart(2, "0")}:00`, label: hourLabel(hour) };
+}) satisfies readonly Option[];
+
 type Values<T extends readonly Option[]> = T[number]["value"];
 
 export type BraidSize = Values<typeof braidSizes>;

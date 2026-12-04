@@ -31,18 +31,6 @@ export const MenuIcon = (p: IconProps) => (
   </Svg>
 );
 
-export const ArrowLeftIcon = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M15 6l-6 6 6 6" />
-  </Svg>
-);
-
-export const ArrowRightIcon = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M9 6l6 6-6 6" />
-  </Svg>
-);
-
 export const CameraIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M4 8h3l2-2.5h6L17 8h3v11H4z" />
@@ -50,10 +38,9 @@ export const CameraIcon = (p: IconProps) => (
   </Svg>
 );
 
-export const WhatsAppIcon = (p: IconProps) => (
+export const MessageIcon = (p: IconProps) => (
   <Svg {...p}>
-    <path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z" />
-    <path d="M9.5 9.5c0 2.5 2.5 5 5 5l1-1.2-1.8-.9-.8.8c-1-.4-1.7-1.1-2.1-2.1l.8-.8-.9-1.8z" />
+    <path d="M4 5h16v11H9l-5 4z" />
   </Svg>
 );
 

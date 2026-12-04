@@ -10,22 +10,29 @@ interface ScrollShiftProps {
   /** Vertical travel in px (parallax). Positive moves down as you scroll. */
   y?: number;
   className?: string;
+  /** Only move while this media query matches, e.g. "(min-width: 768px)". */
+  media?: string;
 }
 
 /**
  * Scroll-linked movement: the element drifts as it passes through the
  * viewport. Writes the transform directly (no re-renders) once per frame.
  */
-export function ScrollShift({ children, x = 0, y = 0, className }: ScrollShiftProps) {
+export function ScrollShift({ children, x = 0, y = 0, className, media }: ScrollShiftProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const node = ref.current;
     if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const query = media ? window.matchMedia(media) : null;
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (query && !query.matches) {
+        node.style.transform = "";
+        return;
+      }
       const rect = node.getBoundingClientRect();
       const vh = window.innerHeight;
       // -1 as the element enters from below, +1 as it leaves at the top.
@@ -44,7 +51,7 @@ export function ScrollShift({ children, x = 0, y = 0, className }: ScrollShiftPr
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [x, y]);
+  }, [x, y, media]);
 
   return (
     <div ref={ref} data-scroll-linked className={cn("will-change-transform", className)}>

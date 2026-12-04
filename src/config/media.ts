@@ -2,7 +2,7 @@ import type { MediaSlot } from "@/components/ui/ImageSlot";
 
 /**
  * Every photo slot on the page, in one place. Photos live in /public/images,
- * named "luhubraiding-<style>.jpg" and stamped with Luhubraiding metadata.
+ * named "luhubraiding-<style>.jpg".
  * To swap a photo, drop a new file in /public/images and change `src` here.
  */
 const photo = (file: string, alt: string): MediaSlot => ({
@@ -13,47 +13,35 @@ const photo = (file: string, alt: string): MediaSlot => ({
 
 export const media = {
   hero: photo(
-    "luhubraiding-goddess-faux-locs-burgundy.jpg",
-    "Back view of burgundy goddess faux locs with curly ends",
+    "luhubraiding-boho-knotless-braids-highlights-long.jpg",
+    "Long boho knotless braids with curly strands and honey highlights, seen from behind",
   ),
   philosophy: photo(
-    "luhubraiding-passion-twists-honey-blonde.jpg",
-    "Smiling client wearing honey-blonde passion twists with neat square parts",
+    "luhubraiding-passion-twists-honey-brown.jpg",
+    "Client wearing honey-brown passion twists with curly ends",
   ),
   craftTallA: photo(
-    "luhubraiding-fulani-braids-purple.jpg",
-    "Purple and black Fulani braids with curved cornrows at the front",
+    "luhubraiding-knotless-box-braids-medium.jpg",
+    "Back view of medium knotless box braids with neat square parts",
   ),
   craftTallB: photo(
-    "luhubraiding-stitch-feed-in-braids-blue.jpg",
-    "Stitch feed-in cornrows with blue braided ends",
+    "luhubraiding-senegalese-twists-honey-blonde-beads.jpg",
+    "Black and honey-blonde Senegalese twists finished with wooden beads",
   ),
   craftSmall: photo(
-    "luhubraiding-kids-cornrows-star-pattern.jpg",
-    "Top view of a child's star-pattern cornrows into two ponytails",
+    "luhubraiding-kids-cornrows-braided-buns-beads.jpg",
+    "Child's patterned cornrows gathered into braided buns, with a beaded braid",
   ),
   signature: photo(
-    "luhubraiding-butterfly-locs-honey-brown.jpg",
-    "Long honey-brown butterfly locs seen from behind",
+    "luhubraiding-goddess-faux-locs-black-back.jpg",
+    "Back view of black goddess faux locs with curly ends",
   ),
   signatureWide: photo(
-    "luhubraiding-box-braids-mid-back.jpg",
-    "Back view of mid-back box braids with neat square parts",
+    "luhubraiding-boho-knotless-braids-highlights-back.jpg",
+    "Boho knotless braids with highlights and neat square parts, seen from behind",
   ),
   approach: photo(
-    "luhubraiding-tribal-cornrows-braided-bun.jpg",
-    "Curved tribal cornrows leading into a braided bun, with clean parts",
-  ),
-  chipA: photo(
-    "luhubraiding-kids-cornrow-ponytails-beads.jpg",
-    "Child with cornrows gathered into two beaded ponytails",
-  ),
-  chipB: photo(
-    "luhubraiding-kids-senegalese-twists-copper.jpg",
-    "Child wearing copper Senegalese twists with gold cuffs",
-  ),
-  chipC: photo(
-    "luhubraiding-kids-cornrows-bow-beads.jpg",
-    "Child's patterned cornrows finished with a blue bow and bright beads",
+    "luhubraiding-stitch-cornrows-jumbo-bun-back.jpg",
+    "Stitch cornrows leading up into a jumbo braided bun, with clean parts",
   ),
 } as const satisfies Record<string, MediaSlot>;

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   appointmentLocations,
+  appointmentTimes,
   braidLengths,
   braidSizes,
   extensionChoices,
@@ -10,7 +11,7 @@ import {
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
 /** The studio's time zone, so browser and server agree on what "today" is. */
-export const STUDIO_TIME_ZONE = "Africa/Lagos";
+export const STUDIO_TIME_ZONE = "America/Chicago";
 
 /** Today's date as YYYY-MM-DD in the studio's time zone. */
 export function todayIso(now: Date = new Date()): string {
@@ -25,9 +26,9 @@ export const bookingSchema = z
   .object({
     fullName: z.string({ error: "Please enter your name." }).trim().min(2, "Please enter your name.").max(80),
     phone: z
-      .string({ error: "Enter a phone number we can reach on WhatsApp." })
+      .string({ error: "Enter a mobile number we can text." })
       .trim()
-      .regex(/^\+?[\d\s()-]{7,20}$/, "Enter a phone number we can reach on WhatsApp."),
+      .regex(/^\+?[\d\s()-]{7,20}$/, "Enter a mobile number we can text."),
     service: z
       .string({ error: "Tell us the style you'd like." })
       .trim()
@@ -39,11 +40,10 @@ export const bookingSchema = z
       .string({ error: "Pick a date." })
       .regex(isoDate, "Pick a date.")
       .refine((d) => d >= todayIso(), "Pick today or a later date."),
-    time: z
-      .string({ error: "Tell us a time that suits you." })
-      .trim()
-      .min(1, "Tell us a time that suits you.")
-      .max(40, "Keep the time under 40 characters."),
+    time: z.string({ error: "Choose a time." }).refine(
+      (t) => appointmentTimes.some((o) => o.value === t),
+      "Choose a time.",
+    ),
     location: z.enum(valuesOf(appointmentLocations), { error: "Choose where." }),
     address: z.string().trim().max(200).optional().default(""),
     extensions: z.enum(valuesOf(extensionChoices), { error: "Tell us about extensions." }),

@@ -4,10 +4,18 @@ import { useRef } from "react";
 import type { ServiceId } from "@/config/services";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { site } from "@/config/site";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { MessageIcon } from "@/components/ui/icons";
+import { PolicyList } from "@/components/ui/PolicyList";
+import { DEPOSIT_AMOUNT } from "@/config/policies";
 import { todayIso } from "../domain/booking";
-import { appointmentLocations, braidLengths, braidSizes, extensionChoices } from "../domain/options";
-import { ChoiceField, TextField } from "./fields";
+import {
+  appointmentLocations,
+  appointmentTimes,
+  braidLengths,
+  braidSizes,
+  extensionChoices,
+} from "../domain/options";
+import { ChoiceField, SelectField, TextField } from "./fields";
 import { useBookingForm } from "./useBookingForm";
 
 interface BookingFormProps {
@@ -27,9 +35,9 @@ export function BookingForm({ preselectedService, onDone }: BookingFormProps) {
     onChange: (v: string) => setAnswer(field, v),
   });
 
-  async function handleSubmit(event: React.FormEvent) {
+  function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const { hasErrors } = await form.submit();
+    const { hasErrors } = form.submit();
     if (!hasErrors) return;
     // Wait for the errors to render, then focus the first one the visitor can see.
     requestAnimationFrame(() => {
@@ -39,34 +47,25 @@ export function BookingForm({ preselectedService, onDone }: BookingFormProps) {
     });
   }
 
-  if (state.phase === "sent") {
-    return (
-      <Outcome title="Booking sent" onDone={onDone}>
-        Thank you, {answers.fullName.split(" ")[0]}. Your request is with us on WhatsApp. We&apos;ll message you
-        on {answers.phone} to confirm your appointment.
-      </Outcome>
-    );
-  }
-
-  if (state.phase === "handoff") {
+  if (state.phase === "ready") {
     return (
       <Outcome title="One last step" onDone={onDone} doneLabel="I've sent it">
-        Your booking is ready. Tap the button below to open WhatsApp with your answers already typed, then
-        press send.
-        <a
-          href={state.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonClasses("solid", "mt-6 flex w-full gap-3 text-base")}
-        >
-          <WhatsAppIcon />
-          Send on WhatsApp
+        Your booking is ready. Tap the button below to open your messages app with your answers already typed,
+        then press send.
+        <a href={state.smsUrl} className={buttonClasses("solid", "mt-6 flex w-full gap-3 text-base")}>
+          <MessageIcon />
+          Open Messages
         </a>
+        <p className="mt-3 text-sm text-moss-900/80">
+          Not on your phone? Text your booking to{" "}
+          <a href={`tel:${site.contact.phone}`} className="font-medium underline underline-offset-4">
+            {site.contact.phoneDisplay}
+          </a>
+          .
+        </p>
       </Outcome>
     );
   }
-
-  const busy = state.phase === "submitting";
 
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -74,17 +73,22 @@ export function BookingForm({ preselectedService, onDone }: BookingFormProps) {
         <div className="grid gap-3 sm:grid-cols-2">
           <TextField label="Full name" autoComplete="name" {...bind("fullName")} />
           <TextField
-            label="WhatsApp number"
+            label="Mobile number"
             type="tel"
             autoComplete="tel"
-            placeholder="+234 801 234 5678"
+            placeholder="(555) 123-4567"
             {...bind("phone")}
           />
         </div>
       </Section>
 
       <Section title="Your style">
-        <TextField label="Style" placeholder="e.g. Knotless braids, Fulani braids…" {...bind("service")} />
+        <TextField
+          label="Style"
+          placeholder="e.g. Knotless braids, Fulani braids…"
+          hint="Don't see your style listed? Type any style. We work with all hair textures."
+          {...bind("service")}
+        />
         <ChoiceField label="Size" options={braidSizes} {...bind("size")} />
         <ChoiceField label="Length" options={braidLengths} {...bind("length")} />
         <ChoiceField label="Extensions" options={extensionChoices} {...bind("extensions")} />
@@ -93,7 +97,7 @@ export function BookingForm({ preselectedService, onDone }: BookingFormProps) {
       <Section title="When and where">
         <div className="grid gap-3 sm:grid-cols-2">
           <TextField label="Preferred date" type="date" min={todayIso()} {...bind("date")} />
-          <TextField label="Preferred time" placeholder="e.g. 10:00 AM" {...bind("time")} />
+          <SelectField label="Preferred time" placeholder="Choose a time" options={appointmentTimes} {...bind("time")} />
         </div>
         <ChoiceField label="Where" options={appointmentLocations} {...bind("location")} />
         {answers.location === "home" && (
@@ -113,32 +117,20 @@ export function BookingForm({ preselectedService, onDone }: BookingFormProps) {
         />
       </Section>
 
-      {/* Honeypot: hidden from people and assistive tech. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 overflow-hidden">
-        <label>
-          Website
-          <input
-            tabIndex={-1}
-            autoComplete="off"
-            name={form.honeypot.name}
-            value={form.honeypot.value}
-            onChange={(e) => form.honeypot.onChange(e.target.value)}
-          />
-        </label>
-      </div>
-
-      {state.phase === "failed" && (
-        <p role="alert" className="border border-error bg-white/60 px-4 py-3 text-sm text-error">
-          {state.message}
+      <Section title="Before you book">
+        <p className="text-sm leading-relaxed font-light">
+          A {DEPOSIT_AMOUNT} non-refundable deposit secures your appointment and goes toward your total. Your
+          appointment is confirmed once the deposit is received.
         </p>
-      )}
+        <PolicyList />
+      </Section>
 
       <div className="sticky bottom-0 -mx-5 border-t border-moss-900/15 bg-linen-50 px-5 py-3 sm:-mx-6 sm:px-6">
-        <Button type="submit" className="w-full" disabled={busy}>
-          {busy ? "Sending…" : "Send booking request"}
+        <Button type="submit" className="w-full">
+          Continue to text message
         </Button>
         <p className="mt-2 text-center text-xs font-light text-moss-900/80">
-          Your answers go straight to {site.name} on WhatsApp.
+          You&apos;ll send your answers to {site.name} by text message.
         </p>
       </div>
     </form>
